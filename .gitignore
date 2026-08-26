@@ -1,0 +1,35 @@
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/
+
+# Backend dependencies and build output
+backend/target/
+backend/.m2/
+
+# Local configuration and secrets
+backend/src/main/resources/application-local.yml
+.env
+.env.*
+!.env.example
+
+# IDE and operating-system files
+.idea/
+**/.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local tools, caches, verification artifacts and releases
+.npm-cache/
+.playwright-cli/
+.hallmark/
+canvas/
+maven-repository/
+--cache/
+graphify-out/
+work/
+outputs/
+*.log
+*.jar

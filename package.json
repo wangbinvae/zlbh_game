@@ -1,0 +1,7 @@
+{
+  "name": "online-tug-of-war",
+  "private": true,
+  "scripts": {
+    "context:sync": "node scripts/sync-chatgpt-context.mjs"
+  }
+}
