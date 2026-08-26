@@ -53,4 +53,4 @@
 - 500 WebSocket 连接压力测试和生产级监控。
 
 ## 本次验证
-- frontend architecture checks and Vite build; Maven 31/31; package-release; JAR HTTP 200; Vite WebSocket proxy handshake; gitignore audit
+- Vue Router 8页架构检查通过；竞技场布局检查通过；Vite生产构建通过；浏览器验证首页/赛事/PVP/PVE/挑战/比赛均保留48粒子、无横向溢出且无控制台错误；Maven 31/31测试通过；新JAR在18081端口HTTP 200且包含PVE、挑战和ambient-photon-field

@@ -35,11 +35,11 @@ function makePhotons() {
   }))
 }
 
-function glyphFor(startedAt, width, height) {
+function glyphFor(startedAt, width, height, forcedSide = null, forcedDirection = null) {
   const roll = Math.random()
-  const side = roll < .42 ? 'red' : roll < .84 ? 'blue' : roll < .92 ? 'gold' : 'rainbow'
+  const side = forcedSide || (roll < .42 ? 'red' : roll < .84 ? 'blue' : roll < .92 ? 'gold' : 'rainbow')
   const lane = side === 'red' || side === 'blue'
-  const up = Math.random() > .5 ? 1 : -1
+  const up = forcedDirection || (Math.random() > .5 ? 1 : -1)
   return {
     letter: String.fromCharCode(65 + Math.floor(Math.random() * 26)),
     side,
@@ -54,6 +54,14 @@ function glyphFor(startedAt, width, height) {
     endScale: side === 'rainbow' ? 11.595 : side === 'gold' ? 2.83 : 6.734,
     startScale: side === 'rainbow' ? .38 : side === 'gold' ? .36 : .44
   }
+}
+
+function glyphBatch(startedAt, width, height) {
+  const base = Array.from({ length: 3 }, () => glyphFor(startedAt, width, height))
+  const rainbowCopies = base
+    .filter(glyph => glyph.side === 'rainbow')
+    .map(glyph => glyphFor(startedAt, width, height, 'rainbow', glyph.scatterY > 0 ? -1 : 1))
+  return [...base, ...rainbowCopies]
 }
 
 export function createLobbyScene(canvas) {
@@ -209,11 +217,11 @@ export function createLobbyScene(canvas) {
     const now = seconds * 1000
     if (!lastGlyphAt) {
       lastGlyphAt = now
-      glyphs.push(...Array.from({ length: 3 }, () => glyphFor(now, width, height)))
+      glyphs.push(...glyphBatch(now, width, height))
     }
     while (now - lastGlyphAt >= 1000) {
       lastGlyphAt += 1000
-      glyphs.push(...Array.from({ length: 3 }, () => glyphFor(lastGlyphAt, width, height)))
+      glyphs.push(...glyphBatch(lastGlyphAt, width, height))
     }
     glyphs = glyphs.filter(glyph => now - glyph.startedAt < glyph.duration)
     glyphs.forEach(glyph => drawGlyph(glyph, seconds))
